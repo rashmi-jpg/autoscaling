@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CloudScale Console | Auto-Scaling VM Provisioning</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div class="brand"><span class="logo">▲</span><div><b>CloudScale Console</b><small>Auto-Scaling VM Provisioning System</small></div></div>
+<div class="status"><i class="dot"></i>Auto-scaling: <b>ACTIVE</b><span id="clock"></span></div></header>
+<main>
+<section class="kpis">
+<div class="kpi"><label>Running Instances</label><h2 id="n">0</h2><small id="range"></small></div>
+<div class="kpi"><label>Average CPU Utilization</label><h2 id="avg">0%</h2><small id="avgState">—</small></div>
+<div class="kpi"><label>Incoming Traffic Load</label><h2 id="ld">0</h2><small>demand units</small></div>
+<div class="kpi"><label>Scaling Activity</label><h2 id="act">Idle</h2><small id="lastEv">No events yet</small></div>
+</section>
+<section class="row">
+<div class="card wide"><div class="ch"><h3>Utilization &amp; Capacity (last 60 samples)</h3>
+<span class="legend"><i style="background:#1f6feb"></i>Avg CPU %<i style="background:#12a150"></i>Instance count<i class="dash"></i>Thresholds</span></div><canvas id="chart" width="900" height="240"></canvas></div>
+<div class="card"><div class="ch"><h3>Scaling Policy</h3></div>
+<table class="kv"><tr><td>Scale-out threshold</td><td id="pUp"></td></tr><tr><td>Scale-in threshold</td><td id="pDown"></td></tr>
+<tr><td>Minimum instances</td><td id="pMin"></td></tr><tr><td>Maximum instances</td><td id="pMax"></td></tr><tr><td>Cooldown period</td><td id="pCd"></td></tr></table>
+<div class="ch sub"><h3>Traffic Simulator</h3></div><div class="sim"><input id="load" type="range" min="0" max="700" value="60"><div class="lv">Load: <b id="lv"></b></div>
+<div class="btns"><button onclick="setLoad(60)">Low</button><button onclick="setLoad(300)">Medium</button><button onclick="setLoad(600)">Peak</button></div>
+<div class="btns"><button class="ghost" onclick="api('POST')">Launch instance</button><button class="ghost" onclick="api('DELETE')">Terminate instance</button></div></div></div>
+</section>
+<section class="card"><div class="ch"><h3>Instances</h3><span id="cnt" class="pill"></span></div>
+<table class="grid"><thead><tr><th>Instance ID</th><th>State</th><th>CPU Utilization</th><th>Uptime</th><th>Launched</th></tr></thead><tbody id="vms"></tbody></table></section>
+<section class="card"><div class="ch"><h3>Scaling Activity Log</h3></div>
+<table class="grid"><thead><tr><th>Time</th><th>Event</th><th>Description</th></tr></thead><tbody id="log"></tbody></table></section>
+</main><footer>CloudScale Console · Simulated environment for demonstration</footer>
+<script src="/static/script.js"></script></body></html>
